@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one.",
+      "id": "density-state",
+      "lean_fragment": "abbrev PureTargetCerny.DensityState (d : ℕ) :=\n  {ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension $d\\ge 1$, an instance consists of two completely positive trace-preserving linear maps $A_0,A_1$ on complex $d\\times d$ matrices and a starting density matrix $\\rho_0$.",
+      "id": "binary-channel-instance",
+      "lean_fragment": "structure PureTargetCerny.Channel (d : ℕ) where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ) (CStarMatrix (Fin d) (Fin d) ℂ)\n  trace_preserving : ∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ,\n    Matrix.trace (toCompletelyPositiveMap ρ) = Matrix.trace ρ\n\nnoncomputable def PureTargetCerny.mapState {d : ℕ} (channel : PureTargetCerny.Channel d)\n    (ρ : PureTargetCerny.DensityState d) : PureTargetCerny.DensityState d :=\n  ⟨channel.toCompletelyPositiveMap ρ.1, map_nonneg channel.toCompletelyPositiveMap ρ.2.1,\n    (channel.trace_preserving ρ.1).trans ρ.2.2⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a binary word $u=u_1\\cdots u_k$, define $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$. The empty word acts by the identity.",
+      "id": "word-action",
+      "lean_fragment": "noncomputable def PureTargetCerny.applyWord {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d) :\n    List (Fin 2) → PureTargetCerny.DensityState d → PureTargetCerny.DensityState d\n  | [], ρ => ρ\n  | a :: u, ρ => PureTargetCerny.applyWord A u (PureTargetCerny.mapState (A a) ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reachable set is\n$$\nR=\\{A_u(\\rho_0): u\\in\\{0,1\\}^*\\}.\n$$",
+      "id": "reachable-set",
+      "lean_fragment": "def PureTargetCerny.reachable {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) : Set (PureTargetCerny.DensityState d) :=\n  Set.range fun u => PureTargetCerny.applyWord A u ρ₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $v$ synchronizes the instance if $A_v$ is constant on $R$.",
+      "id": "synchronizing-word",
+      "lean_fragment": "def PureTargetCerny.Synchronizing {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) (w : List (Fin 2)) : Prop :=\n  ∃ ρ₁ : PureTargetCerny.DensityState d, ∀ ρ ∈ PureTargetCerny.reachable A ρ₀,\n    PureTargetCerny.applyWord A w ρ = ρ₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A synchronizing word $w$ is the unique shortest one if every other word of length at most $|w|$ fails to synchronize the instance.",
+      "id": "unique-shortest-word",
+      "lean_fragment": "def PureTargetCerny.UniqueShortestSync {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) (w : List (Fin 2)) : Prop :=\n  PureTargetCerny.Synchronizing A ρ₀ w ∧\n    ∀ u : List (Fin 2), u.length ≤ w.length → u ≠ w →\n      ¬ PureTargetCerny.Synchronizing A ρ₀ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure density matrix has rank one.",
+      "id": "pure-density",
+      "lean_fragment": "def PureTargetCerny.IsPure {d : ℕ} (ρ : PureTargetCerny.DensityState d) : Prop :=\n  ∃ v : Fin d → ℂ, ρ.1 = CStarMatrix.ofMatrix (Matrix.vecMulVec v (star v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty binary word $w$, let $\\mathrm{qc}_{\\mathrm{pure}}(w)$ be the least dimension of an instance in which $w$ is the unique shortest synchronizing word and its common output on $R$ is a pure state.",
+      "id": "pure-output-instance",
+      "lean_fragment": "def PureTargetCerny.HasPureInstance (d : ℕ) (w : List (Fin 2)) : Prop :=\n  ∃ (A : Fin 2 → PureTargetCerny.Channel d) (ρ₀ P : PureTargetCerny.DensityState d),\n    PureTargetCerny.UniqueShortestSync A ρ₀ w ∧ PureTargetCerny.IsPure P ∧\n      ∀ ρ ∈ PureTargetCerny.reachable A ρ₀, PureTargetCerny.applyWord A w ρ = P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty binary word $w$, let $\\mathrm{qc}_{\\mathrm{pure}}(w)$ be the least dimension of an instance in which $w$ is the unique shortest synchronizing word and its common output on $R$ is a pure state.",
+      "id": "least-realizing-dimension",
+      "lean_fragment": "noncomputable def PureTargetCerny.qcPure (w : List (Fin 2)) : ℕ :=\n  sInf {d : ℕ | PureTargetCerny.HasPureInstance d w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $C$ and a positive integer $m_0$ such that for every binary word $w$ with $|w|\\ge m_0$,\n$$\n\\mathrm{qc}_{\\mathrm{pure}}(w)\\le C\\sqrt{|w|}\\,?\n$$",
+      "id": "uniform-square-root-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, ∃ m₀ : ℕ, ∀ w : List (Fin 2),\n    m₀ ≤ w.length → (PureTargetCerny.qcPure w : ℝ) ≤ C * Real.sqrt (w.length : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52a263afa4745cd2eab735a6d5cab63ce02834e7",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes two quantum channels, their reachable density states, and a unique shortest synchronizing word with a pure common output. It states the proposed bound with a single constant and length threshold.",
+      "credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the fifth open problem. Their paper gives a general linear pure-target bound and a three-dimensional construction for a particular family. The fixed Trureturing formalization refutes the proposed uniform bound using the exact complexity of all-zero words.",
+      "motivation": "The paper gives a square-root bound for ordinary quantum Černý complexity. Requiring a pure common output adds a constraint, and the authors ask whether a bound of the same order applies uniformly to all sufficiently long binary words.",
+      "statement": "In dimension $d\\ge 1$, an instance consists of two completely positive trace-preserving linear maps $A_0,A_1$ on complex $d\\times d$ matrices and a starting density matrix $\\rho_0$. For a binary word $u=u_1\\cdots u_k$, define $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$. The empty word acts by the identity. The reachable set is\n$$\nR=\\{A_u(\\rho_0): u\\in\\{0,1\\}^*\\}.\n$$\nA word $v$ synchronizes the instance if $A_v$ is constant on $R$. A synchronizing word $w$ is the unique shortest one if every other word of length at most $|w|$ fails to synchronize the instance.\n\nFor a nonempty binary word $w$, let $\\mathrm{qc}_{\\mathrm{pure}}(w)$ be the least dimension of an instance in which $w$ is the unique shortest synchronizing word and its common output on $R$ is a pure state. Does there exist a real constant $C$ and a positive integer $m_0$ such that for every binary word $w$ with $|w|\\ge m_0$,\n$$\n\\mathrm{qc}_{\\mathrm{pure}}(w)\\le C\\sqrt{|w|}\\,?\n$$",
+      "title": "A square-root bound for pure-target quantum Černý complexity"
+    },
+    "zh": {
+      "contribution": "该目标形式化两个量子信道、可达密度态和具有纯态共同输出的唯一最短同步词，并用一个统一常数和一个统一词长阈值陈述作者询问的上界。",
+      "credit": "Pui Hang Lee、Pui Yee Lee 和 Bjørn Kjos-Hanssen 提出第五个开放问题。原文给出一般的纯态目标线性上界以及特定词族的三维构造。固定版本的 Trureturing 形式化利用全零词的复杂度精确值否证所问的统一上界。",
+      "motivation": "原论文给出普通量子 Černý 复杂度的平方根上界。要求共同输出为纯态增加了限制，作者因此追问，同一增长阶的上界能否统一适用于所有足够长的二进制词。",
+      "statement": "在维数 $d\\ge 1$ 下，一个实例由复 $d\\times d$ 矩阵上的两个完全正且保迹的线性映射 $A_0,A_1$ 和一个初始密度矩阵 $\\rho_0$ 组成。对二进制词 $u=u_1\\cdots u_k$，定义 $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$。空词对应恒等映射。可达集为\n$$\nR=\\{A_u(\\rho_0): u\\in\\{0,1\\}^*\\}.\n$$\n若 $A_v$ 在 $R$ 上恒定，则称词 $v$ 使该实例同步。若长度至多为 $|w|$ 的其他词均不能使该实例同步，则同步词 $w$ 是唯一最短同步词。\n\n对非空二进制词 $w$，令 $\\mathrm{qc}_{\\mathrm{pure}}(w)$ 为使 $w$ 成为唯一最短同步词且使 $A_w$ 在 $R$ 上共同输出纯态的实例的最小维数。是否存在实常数 $C$ 和正整数 $m_0$，使得每个满足 $|w|\\ge m_0$ 的二进制词 $w$ 都有\n$$\n\\mathrm{qc}_{\\mathrm{pure}}(w)\\le C\\sqrt{|w|}\\,?\n$$",
+      "title": "纯态目标量子 Černý 复杂度的平方根上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-140503-C9FC-PureTargetQuantumCernySquareRootBound",
+  "review_scope": {
+    "boundary_cases": "The empty word acts by the identity and participates in reachability and shortestness. A density cannot exist in dimension zero. The threshold can always be increased to one or larger.",
+    "correspondence": {
+      "conclusion": "The least realizing dimension is bounded above by one constant times the square root of the word length, uniformly beyond the threshold.",
+      "correspondence": "Definition One dot One supplies the instance model and its pure-target variant supplies the output condition. Remark Two dot Five ensures that the minimizing set is nonempty. Raising the threshold handles the nonempty word convention.",
+      "definitions": "The target gives the density subtype, two completely positive trace-preserving maps, left-to-right word action, reachability, synchronization, unique shortestness, purity and the minimum realizing dimension.",
+      "hypotheses": "The channels share a finite complex matrix algebra and the start state is a density. The common output must be pure. The estimate applies to each binary word of at least the chosen length.",
+      "reviewer": "site-review-ep4Mz_ofsMM0G4gI7xfksb3cc7yWZgeeg46UgXqzq4Q",
+      "scope": "The frozen proposition covers all sufficiently long binary words in the pure-target variant. The first open problem on the Thue–Morse prefix and the family in Theorem Five dot Two have their own scope.",
+      "source_statement": "The original question is item five on page eight of the first arXiv version of Quantum Černý complexity of binary words. Its first section defines the pure-target variant."
+    },
+    "dependencies": "The target imports Mathlib and gives its own instance definitions. The original definitions and the existence of a realizing dimension are on pages one through three. The separate upstream citation supplies the formal refutation.",
+    "domains": "Dimensions and thresholds are natural numbers, word letters have two values, states are complex density matrices, and the coefficient and numerical square root use the real numbers.",
+    "nonvacuity": "The initial state belongs to the reachable set. Every nonempty binary word has a finite-dimensional pure realization by Remark Two dot Five. Binary words have arbitrarily large lengths.",
+    "preparer": "site-publication-52a263afa4745cd2eab735a6d5cab63ce02834e7",
+    "reviewer": "site-review-ep4Mz_ofsMM0G4gI7xfksb3cc7yWZgeeg46UgXqzq4Q",
+    "source_sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2",
+    "target_digest": "d33c93f347d1c17e68dd69ba96ca7fc3d460dd8f9dc9f2a54bb0be7370d833c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pui Hang Lee",
+      "Pui Yee Lee",
+      "Bjørn Kjos-Hanssen"
+    ],
+    "locator": "arXiv:2609.40154v1. Page eight, Section Six, Open problem five, Pure-target savings.",
+    "path": "README.md",
+    "prior_credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the question. Their paper gives the linear upper bound in Remark Two dot Five and a three-dimensional construction for a particular family in Theorem Five dot Two. TrureTuring gives a Lean refutation using the exact complexity of constant binary words.",
+    "revision": "52a263afa4745cd2eab735a6d5cab63ce02834e7",
+    "sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2"
+  },
+  "source_digest": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2",
+  "sources": {
+    "README.md": {
+      "sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\n\nabbrev PureTargetCerny.DensityState (d : ℕ) :=\n  {ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\nstructure PureTargetCerny.Channel (d : ℕ) where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ) (CStarMatrix (Fin d) (Fin d) ℂ)\n  trace_preserving : ∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ,\n    Matrix.trace (toCompletelyPositiveMap ρ) = Matrix.trace ρ\n\nnoncomputable def PureTargetCerny.mapState {d : ℕ} (channel : PureTargetCerny.Channel d)\n    (ρ : PureTargetCerny.DensityState d) : PureTargetCerny.DensityState d :=\n  ⟨channel.toCompletelyPositiveMap ρ.1, map_nonneg channel.toCompletelyPositiveMap ρ.2.1,\n    (channel.trace_preserving ρ.1).trans ρ.2.2⟩\n\nnoncomputable def PureTargetCerny.applyWord {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d) :\n    List (Fin 2) → PureTargetCerny.DensityState d → PureTargetCerny.DensityState d\n  | [], ρ => ρ\n  | a :: u, ρ => PureTargetCerny.applyWord A u (PureTargetCerny.mapState (A a) ρ)\n\ndef PureTargetCerny.reachable {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) : Set (PureTargetCerny.DensityState d) :=\n  Set.range fun u => PureTargetCerny.applyWord A u ρ₀\n\ndef PureTargetCerny.Synchronizing {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) (w : List (Fin 2)) : Prop :=\n  ∃ ρ₁ : PureTargetCerny.DensityState d, ∀ ρ ∈ PureTargetCerny.reachable A ρ₀,\n    PureTargetCerny.applyWord A w ρ = ρ₁\n\ndef PureTargetCerny.UniqueShortestSync {d : ℕ} (A : Fin 2 → PureTargetCerny.Channel d)\n    (ρ₀ : PureTargetCerny.DensityState d) (w : List (Fin 2)) : Prop :=\n  PureTargetCerny.Synchronizing A ρ₀ w ∧\n    ∀ u : List (Fin 2), u.length ≤ w.length → u ≠ w →\n      ¬ PureTargetCerny.Synchronizing A ρ₀ u\n\ndef PureTargetCerny.IsPure {d : ℕ} (ρ : PureTargetCerny.DensityState d) : Prop :=\n  ∃ v : Fin d → ℂ, ρ.1 = CStarMatrix.ofMatrix (Matrix.vecMulVec v (star v))\n\ndef PureTargetCerny.HasPureInstance (d : ℕ) (w : List (Fin 2)) : Prop :=\n  ∃ (A : Fin 2 → PureTargetCerny.Channel d) (ρ₀ P : PureTargetCerny.DensityState d),\n    PureTargetCerny.UniqueShortestSync A ρ₀ w ∧ PureTargetCerny.IsPure P ∧\n      ∀ ρ ∈ PureTargetCerny.reachable A ρ₀, PureTargetCerny.applyWord A w ρ = P\n\nnoncomputable def PureTargetCerny.qcPure (w : List (Fin 2)) : ℕ :=\n  sInf {d : ℕ | PureTargetCerny.HasPureInstance d w}\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, ∃ m₀ : ℕ, ∀ w : List (Fin 2),\n    m₀ ≤ w.length → (PureTargetCerny.qcPure w : ℝ) ≤ C * Real.sqrt (w.length : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d33c93f347d1c17e68dd69ba96ca7fc3d460dd8f9dc9f2a54bb0be7370d833c8"
+  },
+  "target_id": "proposition"
+}
