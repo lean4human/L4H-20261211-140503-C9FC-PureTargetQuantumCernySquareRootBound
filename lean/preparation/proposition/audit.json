@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-dimensional matrix has trace zero, so this subtype has no elements in that dimension.",
+      "clause": "density-state",
+      "conclusion": "The subtype represents exactly the normalized positive semidefinite matrices of the given dimension.",
+      "definitions": "The scoped matrix order expresses positive semidefiniteness, and the trace equality enforces normalization.",
+      "dependencies": "Matrix order and trace come from Mathlib and are applied to the same square complex matrix domain.",
+      "hypotheses": "Every initial, reachable and output state obeys both positivity and trace normalization.",
+      "nonvacuity": "In every positive dimension a basis projector has trace one and is positive semidefinite.",
+      "quantifiers": "For each natural dimension, each state ranges over square complex matrices of that dimension subject to both subtype constraints.",
+      "scope_and_credit": "These are the density matrices used in Definition One dot One on pages one and two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero dimension cannot supply a starting density, and dimension one has only one density.",
+      "clause": "binary-channel-instance",
+      "conclusion": "The state map sends any input density to an output density by preservation of positivity and trace.",
+      "definitions": "A channel acts by a completely positive linear map on the whole matrix algebra and restricts to a map of density states.",
+      "dependencies": "Mathlib complete positivity and the trace equality furnish the two proofs used by the state map.",
+      "hypotheses": "Complete positivity and trace preservation are required. The initial state is chosen from the density subtype.",
+      "nonvacuity": "The identity is a channel in positive dimension, and Remark Two dot Five gives instances realizing arbitrary nonempty words.",
+      "quantifiers": "The trace equality holds for every complex matrix. The pure instance later supplies one channel for each of the two letters.",
+      "scope_and_credit": "The two channels and the start state are the data in Definition One dot One by Lee, Lee and Kjos-Hanssen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list returns the input unchanged, and a singleton list applies its only letter once.",
+      "clause": "word-action",
+      "conclusion": "The first written letter acts first, giving composition with the last letter on the outside.",
+      "definitions": "The recursion applies the head letter to the state before recursively applying the tail.",
+      "dependencies": "This recursion uses the state map and lists of the two letter indices.",
+      "hypotheses": "Both letter maps act on the same state domain and preserve it throughout the recursion.",
+      "nonvacuity": "The action is defined on the chosen start state even for the empty word.",
+      "quantifiers": "Word action is defined for every finite binary list and every density matrix of the fixed instance.",
+      "scope_and_credit": "The composition order and identity convention reproduce the word action in Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity action of the empty word places the initial density in the reachable set.",
+      "clause": "reachable-set",
+      "conclusion": "The range contains exactly the images of the initial density under binary word actions.",
+      "definitions": "Reachability means that some binary word carries the initial density to the state in question.",
+      "dependencies": "The source set is implemented by the Mathlib set range of the recursively defined word action.",
+      "hypotheses": "All applications use the same channels and start state, and the range has no length limit.",
+      "nonvacuity": "The start density supplies a member even when all word actions on it give the same state.",
+      "quantifiers": "The range uses every finite binary list as a possible word applied to the fixed starting state.",
+      "scope_and_credit": "This is the reachable set on page one of the original paper, used in its synchronization condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word synchronizes precisely when the reachable set is a singleton, since it is the identity.",
+      "clause": "synchronizing-word",
+      "conclusion": "A word synchronizes precisely when its associated channel has a common value on the reachable set.",
+      "definitions": "Constancy on the reachable set means equality to one common state independent of the input.",
+      "dependencies": "The test uses reachability, the word action, and equality of the density subtype.",
+      "hypotheses": "The input must be reachable from the start under the fixed instance. The output is a density state.",
+      "nonvacuity": "The reachable set contains the start state, so the output is determined and the test has an actual input.",
+      "quantifiers": "For a fixed word, one output density is chosen and all reachable input densities are compared against it.",
+      "scope_and_credit": "This is the synchronization condition in Definition One dot One. The pure instance adds the output condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty chosen word the empty word is a distinct shorter competitor and must fail to synchronize.",
+      "clause": "unique-shortest-word",
+      "conclusion": "Synchronization of the chosen word and failure of every competitor express unique shortestness.",
+      "definitions": "The length comparison includes all shorter words and all distinct words of the same length.",
+      "dependencies": "This definition uses list length, inequality of binary lists and the synchronization predicate.",
+      "hypotheses": "Each competing word is tested on the same reachable set under the same channels and start state.",
+      "nonvacuity": "The clause requires actual synchronization, and Remark Two dot Five gives realizing instances.",
+      "quantifiers": "The chosen word must synchronize and every distinct binary list of length at most its length is tested.",
+      "scope_and_credit": "Definition One dot One uses this unique shortest condition for both variants of quantum Černý complexity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace condition excludes the zero vector and hence excludes rank zero.",
+      "clause": "pure-density",
+      "conclusion": "Rank-one positive semidefinite matrices of trace one are precisely the trace-one outer products in the definition.",
+      "definitions": "The matrix is the outer product of the vector with its adjoint. Its trace is the squared norm.",
+      "dependencies": "The Lean formulation uses an outer product and complex conjugation over the same basis as the density matrix.",
+      "hypotheses": "The density subtype supplies positive semidefiniteness and trace one. The vector therefore has norm one.",
+      "nonvacuity": "A projector onto a basis vector is pure in every positive dimension.",
+      "quantifiers": "For the output density the predicate asks for a complex vector of the same dimension.",
+      "scope_and_credit": "Purity is the additional requirement following Definition One dot One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes the start state so the pure witness equals an actual output of the word.",
+      "clause": "pure-output-instance",
+      "conclusion": "The word is the unique shortest synchronizer and its common synchronization output is pure.",
+      "definitions": "A pure instance combines unique shortest synchronization with equality to one pure density on every reachable input.",
+      "dependencies": "The clause uses channels, densities, unique shortestness, purity, the reachable set and word action.",
+      "hypotheses": "Both channels and the two densities have the candidate dimension, and the uniqueness test uses that instance.",
+      "nonvacuity": "The deterministic prefix automaton in Remark Two dot Five supplies a pure instance of word length plus one.",
+      "quantifiers": "For each candidate dimension and word, choose two channels, a start density and a pure output density.",
+      "scope_and_credit": "The pure-target variant of Definition One dot One requires purity of the common output of the chosen word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eventual bound may restrict to nonempty words by increasing its threshold to at least one.",
+      "clause": "least-realizing-dimension",
+      "conclusion": "The result is the least dimension admitting the requested instance, as in the source definition.",
+      "definitions": "The natural-number infimum of the realizing dimensions is their minimum when the set is nonempty.",
+      "dependencies": "The minimum uses the pure instance predicate and the infimum operation on natural numbers.",
+      "hypotheses": "Membership requires a pure instance, whose density witness implies the dimension is positive.",
+      "nonvacuity": "Remark Two dot Five supplies a dimension one greater than the length for every nonempty binary word.",
+      "quantifiers": "For a fixed word the dimension set ranges over all natural dimensions admitting a pure instance.",
+      "scope_and_credit": "The minimized quantity is quantum dimension in the pure-target variant on page two. The remark on page three proves finiteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A natural threshold can be increased to its maximum with one. Every positive threshold is a natural threshold.",
+      "clause": "uniform-square-root-bound",
+      "conclusion": "The frozen proposition asserts the upper bound in the same direction as the question on page eight.",
+      "definitions": "Lean compares the least dimension after real coercion with the constant times the real square root of the length.",
+      "dependencies": "The proposition uses the least-dimension definition, list length, real coercion and the real square-root operation.",
+      "hypotheses": "The length must be at least the chosen threshold. The binary word is otherwise unrestricted.",
+      "nonvacuity": "Binary words have arbitrarily large lengths and their realizing dimensions exist by Remark Two dot Five.",
+      "quantifiers": "One real constant and one natural threshold are chosen before quantifying over every binary word of sufficient length.",
+      "scope_and_credit": "Section Six item five asks this question. The fixed Trureturing result refutes the bound using all-zero words.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5fab3b95e0e4a0d99685441336327a46fd0564aff59d60feead5c391176087f",
+  "repository": "lean4human/L4H-20261211-140503-C9FC-PureTargetQuantumCernySquareRootBound",
+  "reviewer_operation": "site-review-ep4Mz_ofsMM0G4gI7xfksb3cc7yWZgeeg46UgXqzq4Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is the independently posed fifth open problem of Lee, Lee and Kjos-Hanssen on page eight of the first arXiv version. Its definitions on pages one and two and the realization guaranteed by Remark Two dot Five account for every component of the frozen statement. A single coefficient and threshold apply to every binary word of sufficient length. The question is frozen in its positive direction, and the later formal refutation is credited separately.",
+  "source_digest": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2",
+  "target_id": "proposition"
+}
