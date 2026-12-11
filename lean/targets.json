@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-140503-C9FC-PureTargetQuantumCernySquareRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In dimension $d\\ge 1$, an instance consists of two completely positive trace-preserving linear maps $A_0,A_1$ on complex $d\\times d$ matrices and a starting density matrix $\\rho_0$. For a binary word $u=u_1\\cdots u_k$, define $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$. The empty word acts by the identity. The reachable set is\n$$\nR=\\{A_u(\\rho_0): u\\in\\{0,1\\}^*\\}.\n$$\nA word $v$ synchronizes the instance if $A_v$ is constant on $R$. A synchronizing word $w$ is the unique shortest one if every other word of length at most $|w|$ fails to synchronize the instance.\n\nFor a nonempty binary word $w$, let $\\mathrm{qc}_{\\mathrm{pure}}(w)$ be the least dimension of an instance in which $w$ is the unique shortest synchronizing word and its common output on $R$ is a pure state. Does there exist a real constant $C$ and a positive integer $m_0$ such that for every binary word $w$ with $|w|\\ge m_0$,\n$$\n\\mathrm{qc}_{\\mathrm{pure}}(w)\\le C\\sqrt{|w|}\\,?\n$$",
+          "title": "A square-root bound for pure-target quantum Černý complexity",
+          "value": "The question asks whether requiring a pure common output still permits an upper bound proportional to the square root of word length uniformly over all sufficiently long binary words."
+        },
+        "zh": {
+          "statement": "在维数 $d\\ge 1$ 下，一个实例由复 $d\\times d$ 矩阵上的两个完全正且保迹的线性映射 $A_0,A_1$ 和一个初始密度矩阵 $\\rho_0$ 组成。对二进制词 $u=u_1\\cdots u_k$，定义 $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$。空词对应恒等映射。可达集为\n$$\nR=\\{A_u(\\rho_0): u\\in\\{0,1\\}^*\\}.\n$$\n若 $A_v$ 在 $R$ 上恒定，则称词 $v$ 使该实例同步。若长度至多为 $|w|$ 的其他词均不能使该实例同步，则同步词 $w$ 是唯一最短同步词。\n\n对非空二进制词 $w$，令 $\\mathrm{qc}_{\\mathrm{pure}}(w)$ 为使 $w$ 成为唯一最短同步词且使 $A_w$ 在 $R$ 上共同输出纯态的实例的最小维数。是否存在实常数 $C$ 和正整数 $m_0$，使得每个满足 $|w|\\ge m_0$ 的二进制词 $w$ 都有\n$$\n\\mathrm{qc}_{\\mathrm{pure}}(w)\\le C\\sqrt{|w|}\\,?\n$$",
+          "title": "纯态目标量子 Černý 复杂度的平方根上界",
+          "value": "这一问题考察在共同输出须为纯态的条件下，是否仍有与词长平方根成正比的上界，统一适用于所有足够长的二进制词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pui Hang Lee",
+          "Pui Yee Lee",
+          "Bjørn Kjos-Hanssen"
+        ],
+        "locator": "arXiv:2609.40154v1. Page eight, Section Six, Open problem five, Pure-target savings.",
+        "path": "README.md",
+        "prior_credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the question. Their paper gives the linear upper bound in Remark Two dot Five and a three-dimensional construction for a particular family in Theorem Five dot Two. TrureTuring gives a Lean refutation using the exact complexity of constant binary words.",
+        "revision": "52a263afa4745cd2eab735a6d5cab63ce02834e7",
+        "sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2"
+      },
+      "state": "preparing",
+      "target_digest": "d33c93f347d1c17e68dd69ba96ca7fc3d460dd8f9dc9f2a54bb0be7370d833c8"
+    }
+  }
 }
