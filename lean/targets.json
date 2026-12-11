@@ -24,6 +24,30 @@
           "value": "这一问题考察在共同输出须为纯态的条件下，是否仍有与词长平方根成正比的上界，统一适用于所有足够长的二进制词。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word acts by the identity and participates in reachability and shortestness. A density cannot exist in dimension zero. The threshold can always be increased to one or larger.",
+        "correspondence": {
+          "conclusion": "The least realizing dimension is bounded above by one constant times the square root of the word length, uniformly beyond the threshold.",
+          "correspondence": "Definition One dot One supplies the instance model and its pure-target variant supplies the output condition. Remark Two dot Five ensures that the minimizing set is nonempty. Raising the threshold handles the nonempty word convention.",
+          "definitions": "The target gives the density subtype, two completely positive trace-preserving maps, left-to-right word action, reachability, synchronization, unique shortestness, purity and the minimum realizing dimension.",
+          "hypotheses": "The channels share a finite complex matrix algebra and the start state is a density. The common output must be pure. The estimate applies to each binary word of at least the chosen length.",
+          "reviewer": "site-review-ep4Mz_ofsMM0G4gI7xfksb3cc7yWZgeeg46UgXqzq4Q",
+          "scope": "The frozen proposition covers all sufficiently long binary words in the pure-target variant. The first open problem on the Thue–Morse prefix and the family in Theorem Five dot Two have their own scope.",
+          "source_statement": "The original question is item five on page eight of the first arXiv version of Quantum Černý complexity of binary words. Its first section defines the pure-target variant."
+        },
+        "dependencies": "The target imports Mathlib and gives its own instance definitions. The original definitions and the existence of a realizing dimension are on pages one through three. The separate upstream citation supplies the formal refutation.",
+        "domains": "Dimensions and thresholds are natural numbers, word letters have two values, states are complex density matrices, and the coefficient and numerical square root use the real numbers.",
+        "evidence": {
+          "audit_sha256": "90c87732996c07b5053439bb8257d1ba8e6bbffbd79a60aad8702757d58363e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5fab3b95e0e4a0d99685441336327a46fd0564aff59d60feead5c391176087f"
+        },
+        "nonvacuity": "The initial state belongs to the reachable set. Every nonempty binary word has a finite-dimensional pure realization by Remark Two dot Five. Binary words have arbitrarily large lengths.",
+        "preparer": "site-publication-52a263afa4745cd2eab735a6d5cab63ce02834e7",
+        "reviewer": "site-review-ep4Mz_ofsMM0G4gI7xfksb3cc7yWZgeeg46UgXqzq4Q",
+        "source_sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2",
+        "target_digest": "d33c93f347d1c17e68dd69ba96ca7fc3d460dd8f9dc9f2a54bb0be7370d833c8"
+      },
       "source": {
         "authors": [
           "Pui Hang Lee",
@@ -36,7 +60,7 @@
         "revision": "52a263afa4745cd2eab735a6d5cab63ce02834e7",
         "sha256": "4f8e7674ad432e36fc2bbfacf9c14f6af197d25a7e4b95e47e8616b1cfb336a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d33c93f347d1c17e68dd69ba96ca7fc3d460dd8f9dc9f2a54bb0be7370d833c8"
     }
   }
